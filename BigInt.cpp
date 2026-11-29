@@ -8,13 +8,37 @@ class BigInt {
 
     // Remove unnecessary leading zeros from the number string
     void removeLeadingZeros() {
-        // TODO: Implement this function
+        size_t i = 0;
+        while (i < number.length() && number[i] == '0') {
+            i++;
+        }
+        number.erase(0, i);
+        if (number.empty()) {
+            number = "0";
+        }
+        if (number == "0") {
+            isNegative = false;
+        }
     }
+    
 
     // Compare absolute values of two BigInts (ignore signs)
     // Returns: 1 if |this| > |other|, 0 if equal, -1 if |this| < |other|
     int compareMagnitude(const BigInt& other) const {
-        // TODO: Implement this function
+        if (number.length() > other.number.length()) {
+            return 1;
+        }
+        if (number.length() < other.number.length()) {
+            return -1;
+        }
+        for (size_t i = 0; i < number.length(); i++) {
+            if (number[i] > other.number[i]) {
+                return 1;
+            }
+            if (number[i] < other.number[i]) {
+                return -1;
+            }
+        }
         return 0;
     }
 
