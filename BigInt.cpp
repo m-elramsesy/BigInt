@@ -161,6 +161,12 @@ public:
     }
 
     // Unary negation operator (-x)
+    BigInt operator-() const {
+		BigInt result(*this);
+		if (result.number != "0") { 
+			result.isNegative = !result.isNegative;
+		}
+        
     BigInt operator-() const
     {
         BigInt result;
@@ -169,6 +175,8 @@ public:
     }
 
     // Unary plus operator (+x)
+    BigInt operator+() const {
+        BigInt result(*this);
     BigInt operator+() const
     {
         BigInt result;
@@ -277,6 +285,8 @@ public:
     }
 
     // Pre-increment operator (++x)
+    BigInt& operator++() {
+		*this += BigInt(1);
     BigInt &operator++()
     {
         // TODO: Implement this operator
@@ -284,6 +294,10 @@ public:
     }
 
     // Post-increment operator (x++)
+    BigInt operator++(int) {
+        BigInt temp(*this);
+		++(*this);
+        
     BigInt operator++(int)
     {
         BigInt temp;
@@ -292,6 +306,8 @@ public:
     }
 
     // Pre-decrement operator (--x)
+    BigInt& operator--() {
+		*this -= BigInt(1);
     BigInt &operator--()
     {
         // TODO: Implement this operator
@@ -299,6 +315,10 @@ public:
     }
 
     // Post-decrement operator (x--)
+    BigInt operator--(int) {
+        BigInt temp(*this);
+		--(*this);
+        
     BigInt operator--(int)
     {
         BigInt temp;
