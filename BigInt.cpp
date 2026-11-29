@@ -156,9 +156,31 @@ public:
     // Assignment operator
     BigInt &operator=(const BigInt &other)
     {
-        // TODO: Implement this operator
+        if (this == &other){
         return *this;
-    }
+    number = other.number;
+    isNegative = other.isNegative;
+
+    return *this;
+}
+     ostream& operator<<(ostream& os, const BigInt& num){
+     os << num.toString();
+    return os;
+     }
+     istream& operator>>(istream& is, BigInt& num)
+      {
+       string str;
+         is >> str;
+
+          if (is)
+        {
+        BigInt temp(str);
+        num = temp;
+      }
+
+    return is;
+  }
+}
 
     // Unary negation operator (-x)
     BigInt operator-() const {
@@ -495,3 +517,4 @@ int main()
 
     return 0;
 }
+ 
